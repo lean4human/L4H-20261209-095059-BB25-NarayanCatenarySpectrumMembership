@@ -24,6 +24,30 @@
           "value": "全局链度公式给出谱中的最大值。本猜想进一步指定一个由某个元素实现的链度。当 $(a,h,d,k)=(5,2,1,2)$ 时，猜想指定的链度是 $6$，谱的最大值是 $7$。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes k=2 and k=a−1, the denominator is always positive, repeated factorization endpoints permit zero steps, and a singleton fiber has degree zero.",
+        "correspondence": {
+          "conclusion": "Every admissible tuple admits an element with exact catenary degree ⌈(a−k)/(k−1)⌉+h+d, as asserted by the spectrum membership in the paper.",
+          "correspondence": "The frozen README and target agree on the parameter order, atom indexing, full fiber, common-part distance, finite chains, minimal threshold and existence of a represented element. The two publication languages express the same obligations.",
+          "definitions": "The additive span of a and ah+id for 1≤i≤k has precisely those atoms. The target takes their complete nonnegative factorization fiber, measures maximum residual length, and defines the degree by least threshold for bounded chains.",
+          "hypotheses": "Every natural tuple satisfies d>0, gcd(a,d)=1, 1<k<a and h>1 before the conclusion is requested. The strict bounds imply positivity of a, h and k.",
+          "reviewer": "site-review-NQKNfA-ftbFClh9j9Wd96tqEGxmWM6Mcb1AHrgWvkLs",
+          "scope": "The target covers Conjecture 18.2 on the original atoms throughout the domain in §3. Conjecture 18.1 discusses low degrees in a narrower range and Conjecture 18.3 concerns successive length gaps for a separately displayed tuple. The later proof is credited to TrureTuring.",
+          "source_statement": "Ashwin Narayan, arXiv:2610.02495v1, §18, Conjecture 18.2, p. 22, with the inherited tuple and domain in §3, pp. 2–3, and the elementwise use of the spectrum in §17, pp. 21–22."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines all six mathematical constructions locally. The proof adapter uses the separately pinned TrureTuring result and unfolds the identically defined constructs, including the generic factorization fiber.",
+        "domains": "Parameters, factorization multiplicities, represented elements, distances and chain thresholds are natural numbers. The original atom tuple uses Fin (k+1), and all chain vertices belong to the same represented fiber.",
+        "evidence": {
+          "audit_sha256": "d5952c2805a9e047c44508ee04a89bab770f92d34caa5d512a934911cd003c95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "25ae94d10780770fb148b9bf8864adf4bb680230dd8711a2d57e9b764ee3338c"
+        },
+        "nonvacuity": "The admissible tuple (3,2,1,2) gives atoms (3,7,8). At 16 the two factorizations are (3,1,0) and (0,0,2). Their distance is four, and the entire fiber connects first at four, the required value.",
+        "preparer": "site-publication-d1adc7047947d9ba51b4f0602aeac0cf360df051",
+        "reviewer": "site-review-NQKNfA-ftbFClh9j9Wd96tqEGxmWM6Mcb1AHrgWvkLs",
+        "source_sha256": "b5206620f18809dd09c7667fa9d7b5cd94cc9cb1a61d19fc75fa6f051e2cb7fa",
+        "target_digest": "855f452250e27c9773c7c4e8cd8e84a6a79fd213af82b6ce1c7165895c370d9f"
+      },
       "source": {
         "authors": [
           "Ashwin Narayan"
@@ -34,7 +58,7 @@
         "revision": "d1adc7047947d9ba51b4f0602aeac0cf360df051",
         "sha256": "b5206620f18809dd09c7667fa9d7b5cd94cc9cb1a61d19fc75fa6f051e2cb7fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "855f452250e27c9773c7c4e8cd8e84a6a79fd213af82b6ce1c7165895c370d9f"
     }
   }
