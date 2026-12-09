@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095059-BB25-NarayanCatenarySpectrumMembership",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_h=\\langle a,ah+d,ah+2d,\\ldots,ah+kd\\rangle$ be the additive submonoid of $\\mathbb N_0$ with atom tuple $g_0=a$ and $g_i=ah+id$ for $1\\le i\\le k$. For $n\\in S_h$, put\n$$\nZ(n)=\\left\\{z\\in\\mathbb N_0^{k+1}:\\ \\sum_{i=0}^{k} z_i g_i=n\\right\\}.\n$$\nFor $z,w\\in Z(n)$, let $m_i=\\min(z_i,w_i)$ and set\n$$\n\\operatorname{dist}(z,w)=\\max\\left\\{\\sum_{i=0}^{k}(z_i-m_i),\\ \\sum_{i=0}^{k}(w_i-m_i)\\right\\}.\n$$\nThe catenary degree $c(n)$ is the least $B\\in\\mathbb N_0$ such that every pair in $Z(n)$ can be joined by a finite chain in $Z(n)$ whose consecutive distances are at most $B$. The catenary spectrum is $C(S_h)=\\{c(n):n\\in S_h\\}$.\n\nProve that for every allowed tuple $(a,h,d,k)$,\n$$\n\\left\\lceil\\frac{a-k}{k-1}\\right\\rceil+h+d\\in C(S_h).\n$$",
+          "title": "Narayan’s Conjecture 18.2 on the Catenary Spectrum of Generalized Arithmetic Numerical Monoids",
+          "value": "The formula for the maximal catenary degree gives the largest value in the spectrum. This conjecture identifies a prescribed value that the monoid realizes as the catenary degree of an element. For $(a,h,d,k)=(5,2,1,2)$ the prescribed degree is $6$ and the largest is $7$."
+        },
+        "zh": {
+          "statement": "设 $S_h=\\langle a,ah+d,ah+2d,\\ldots,ah+kd\\rangle$ 是 $\\mathbb N_0$ 的加法子幺半群，其原子为 $g_0=a$ 及 $g_i=ah+id$（$1\\le i\\le k$）。对 $n\\in S_h$，令\n$$\nZ(n)=\\left\\{z\\in\\mathbb N_0^{k+1}:\\ \\sum_{i=0}^{k} z_i g_i=n\\right\\}.\n$$\n对 $z,w\\in Z(n)$，令 $m_i=\\min(z_i,w_i)$，定义\n$$\n\\operatorname{dist}(z,w)=\\max\\left\\{\\sum_{i=0}^{k}(z_i-m_i),\\ \\sum_{i=0}^{k}(w_i-m_i)\\right\\}.\n$$\n元素 $n$ 的链度 $c(n)$ 是满足下述条件的最小非负整数 $B$。对 $Z(n)$ 中任意两个分解，存在一条连接它们的有限链，链上每个分解均属于 $Z(n)$，且相邻分解的距离至多为 $B$。链度谱为 $C(S_h)=\\{c(n):n\\in S_h\\}$。\n\n证明对每组满足条件的 $(a,h,d,k)$，都有\n$$\n\\left\\lceil\\frac{a-k}{k-1}\\right\\rceil+h+d\\in C(S_h).\n$$",
+          "title": "Narayan 关于广义等差数值幺半群链度谱的猜想 18.2",
+          "value": "全局链度公式给出谱中的最大值。本猜想进一步指定一个由某个元素实现的链度。当 $(a,h,d,k)=(5,2,1,2)$ 时，猜想指定的链度是 $6$，谱的最大值是 $7$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ashwin Narayan"
+        ],
+        "locator": "§18, Conjecture 18.2, printed and PDF p. 22. The parameter domain and factorization coordinates are in §3, pp. 2–3. See also §17, pp. 21–22, for the use of the elementwise catenary degree.",
+        "path": "README.md",
+        "prior_credit": "Ashwin Narayan posed Conjecture 18.2. Narayan’s Corollary 7.4 cites Omidali’s formula for the monoid-wide catenary degree. TrureTuring’s pinned NarayanCatenarySpectrumMembership.result proves the claimed elementwise degree by constructing a represented element and determining its least chain threshold.",
+        "revision": "d1adc7047947d9ba51b4f0602aeac0cf360df051",
+        "sha256": "b5206620f18809dd09c7667fa9d7b5cd94cc9cb1a61d19fc75fa6f051e2cb7fa"
+      },
+      "state": "preparing",
+      "target_digest": "855f452250e27c9773c7c4e8cd8e84a6a79fd213af82b6ce1c7165895c370d9f"
+    }
+  }
 }
