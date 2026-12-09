@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$a,h,d,k$ are positive integers with $\\gcd(a,d)=1$, $1<k<a$ and $h>1$.",
+      "id": "parameters",
+      "lean_fragment": "∀ a h d k : ℕ, 0 < d → a.Coprime d → 1 < k → k < a → 1 < h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_h=\\langle a,ah+d,ah+2d,\\ldots,ah+kd\\rangle$ be the additive submonoid of $\\mathbb N_0$ with atom tuple $g_0=a$ and $g_i=ah+id$ for $1\\le i\\le k$.",
+      "id": "original-atoms",
+      "lean_fragment": "def NarayanCatenary.generators (a h d k : ℕ) (i : Fin (k + 1)) : ℕ :=\n  if i = 0 then a else a * h + i.val * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\in S_h$, put\n$$\nZ(n)=\\left\\{z\\in\\mathbb N_0^{k+1}:\\ \\sum_{i=0}^{k} z_i g_i=n\\right\\}.\n$$",
+      "id": "full-factorization-fiber",
+      "lean_fragment": "def NarayanCatenary.Z {p : ℕ} (g : Fin p → ℕ) (n : ℕ) : Set (Fin p → ℕ) :=\n  {z | ∑ i, z i * g i = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $z,w\\in Z(n)$, let $m_i=\\min(z_i,w_i)$ and set\n$$\n\\operatorname{dist}(z,w)=\\max\\left\\{\\sum_{i=0}^{k}(z_i-m_i),\\ \\sum_{i=0}^{k}(w_i-m_i)\\right\\}.\n$$",
+      "id": "factorization-distance",
+      "lean_fragment": "def NarayanCatenary.distance {p : ℕ} (z w : Fin p → ℕ) : ℕ :=\n  max (∑ i, (z i - min (z i) (w i))) (∑ i, (w i - min (z i) (w i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The catenary degree $c(n)$ is the least $B\\in\\mathbb N_0$ such that every pair in $Z(n)$ can be joined by a finite chain in $Z(n)$ whose consecutive distances are at most $B$.",
+      "id": "bounded-chain",
+      "lean_fragment": "def NarayanCatenary.Chain {p : ℕ} (g : Fin p → ℕ) (n B : ℕ)\n    (z w : NarayanCatenary.Z g n) : Prop :=\n  Relation.ReflTransGen\n    (fun u v : NarayanCatenary.Z g n => NarayanCatenary.distance u.val v.val ≤ B) z w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The catenary spectrum is $C(S_h)=\\{c(n):n\\in S_h\\}$.",
+      "id": "least-degree-spectrum",
+      "lean_fragment": "def NarayanCatenary.catenarySpectrum {p : ℕ} (g : Fin p → ℕ) : Set ℕ :=\n  {N | ∃ n : ℕ, (NarayanCatenary.Z g n).Nonempty ∧\n    IsLeast {B | ∀ z w : NarayanCatenary.Z g n, NarayanCatenary.Chain g n B z w} N}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every allowed tuple $(a,h,d,k)$,\n$$\n\\left\\lceil\\frac{a-k}{k-1}\\right\\rceil+h+d\\in C(S_h).\n$$",
+      "id": "ceiling-membership",
+      "lean_fragment": "def NarayanCatenary.ceilParameter (a k : ℕ) : ℕ :=\n  (a - k) ⌈/⌉ (k - 1)\n\n/-- Narayan's Conjecture 18.2, arXiv:2610.02495v1, p. 22. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a h d k : ℕ, 0 < d → a.Coprime d → 1 < k → k < a → 1 < h →\n    NarayanCatenary.ceilParameter a k + h + d ∈\n      NarayanCatenary.catenarySpectrum (NarayanCatenary.generators a h d k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1adc7047947d9ba51b4f0602aeac0cf360df051",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for a represented element with the specified catenary degree for every admissible tuple, using chains in its complete atom factorization fiber.",
+      "credit": "Ashwin Narayan posed Conjecture 18.2 in arXiv:2610.02495v1 (2026). Omidali’s formula, cited in Corollary 7.4, gives the monoid-wide catenary degree. The elementwise membership proof is TrureTuring’s fixed NarayanCatenarySpectrumMembership.result.",
+      "motivation": "Corollary 7.4 identifies the largest catenary degree of the monoid. Conjecture 18.2 singles out a value whose attainment asks for the exact chain threshold of some element.",
+      "statement": "Let $S_h=\\langle a,ah+d,ah+2d,\\ldots,ah+kd\\rangle$ be the additive submonoid of $\\mathbb N_0$ with atom tuple $g_0=a$ and $g_i=ah+id$ for $1\\le i\\le k$. For $n\\in S_h$, put\n$$\nZ(n)=\\left\\{z\\in\\mathbb N_0^{k+1}:\\ \\sum_{i=0}^{k} z_i g_i=n\\right\\}.\n$$\nFor $z,w\\in Z(n)$, let $m_i=\\min(z_i,w_i)$ and set\n$$\n\\operatorname{dist}(z,w)=\\max\\left\\{\\sum_{i=0}^{k}(z_i-m_i),\\ \\sum_{i=0}^{k}(w_i-m_i)\\right\\}.\n$$\nThe catenary degree $c(n)$ is the least $B\\in\\mathbb N_0$ such that every pair in $Z(n)$ can be joined by a finite chain in $Z(n)$ whose consecutive distances are at most $B$. The catenary spectrum is $C(S_h)=\\{c(n):n\\in S_h\\}$.\n\nProve that for every allowed tuple $(a,h,d,k)$,\n$$\n\\left\\lceil\\frac{a-k}{k-1}\\right\\rceil+h+d\\in C(S_h).\n$$",
+      "title": "Narayan’s Conjecture 18.2 on the Catenary Spectrum of Generalized Arithmetic Numerical Monoids"
+    },
+    "zh": {
+      "contribution": "命题要求每组允许参数都能实现该链度。链的所有顶点都取自见证元素的完整原子分解集。",
+      "credit": "Ashwin Narayan 于 2026 年在 arXiv:2610.02495v1 提出猜想 18.2。原文推论 7.4 引用 Omidali 的全局链度公式。该元素链度谱成员关系由 TrureTuring 固定声明 NarayanCatenarySpectrumMembership.result 证明。",
+      "motivation": "原文推论 7.4 给出幺半群的最大链度。猜想 18.2 指定一个谱值，并要求存在元素使其最小链阈值恰等于该值。",
+      "statement": "设 $S_h=\\langle a,ah+d,ah+2d,\\ldots,ah+kd\\rangle$ 是 $\\mathbb N_0$ 的加法子幺半群，其原子为 $g_0=a$ 及 $g_i=ah+id$（$1\\le i\\le k$）。对 $n\\in S_h$，令\n$$\nZ(n)=\\left\\{z\\in\\mathbb N_0^{k+1}:\\ \\sum_{i=0}^{k} z_i g_i=n\\right\\}.\n$$\n对 $z,w\\in Z(n)$，令 $m_i=\\min(z_i,w_i)$，定义\n$$\n\\operatorname{dist}(z,w)=\\max\\left\\{\\sum_{i=0}^{k}(z_i-m_i),\\ \\sum_{i=0}^{k}(w_i-m_i)\\right\\}.\n$$\n元素 $n$ 的链度 $c(n)$ 是满足下述条件的最小非负整数 $B$。对 $Z(n)$ 中任意两个分解，存在一条连接它们的有限链，链上每个分解均属于 $Z(n)$，且相邻分解的距离至多为 $B$。链度谱为 $C(S_h)=\\{c(n):n\\in S_h\\}$。\n\n证明对每组满足条件的 $(a,h,d,k)$，都有\n$$\n\\left\\lceil\\frac{a-k}{k-1}\\right\\rceil+h+d\\in C(S_h).\n$$",
+      "title": "Narayan 关于广义等差数值幺半群链度谱的猜想 18.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095059-BB25-NarayanCatenarySpectrumMembership",
+  "review_scope": {
+    "boundary_cases": "The domain includes k=2 and k=a−1, the denominator is always positive, repeated factorization endpoints permit zero steps, and a singleton fiber has degree zero.",
+    "correspondence": {
+      "conclusion": "Every admissible tuple admits an element with exact catenary degree ⌈(a−k)/(k−1)⌉+h+d, as asserted by the spectrum membership in the paper.",
+      "correspondence": "The frozen README and target agree on the parameter order, atom indexing, full fiber, common-part distance, finite chains, minimal threshold and existence of a represented element. The two publication languages express the same obligations.",
+      "definitions": "The additive span of a and ah+id for 1≤i≤k has precisely those atoms. The target takes their complete nonnegative factorization fiber, measures maximum residual length, and defines the degree by least threshold for bounded chains.",
+      "hypotheses": "Every natural tuple satisfies d>0, gcd(a,d)=1, 1<k<a and h>1 before the conclusion is requested. The strict bounds imply positivity of a, h and k.",
+      "reviewer": "site-review-NQKNfA-ftbFClh9j9Wd96tqEGxmWM6Mcb1AHrgWvkLs",
+      "scope": "The target covers Conjecture 18.2 on the original atoms throughout the domain in §3. Conjecture 18.1 discusses low degrees in a narrower range and Conjecture 18.3 concerns successive length gaps for a separately displayed tuple. The later proof is credited to TrureTuring.",
+      "source_statement": "Ashwin Narayan, arXiv:2610.02495v1, §18, Conjecture 18.2, p. 22, with the inherited tuple and domain in §3, pp. 2–3, and the elementwise use of the spectrum in §17, pp. 21–22."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines all six mathematical constructions locally. The proof adapter uses the separately pinned TrureTuring result and unfolds the identically defined constructs, including the generic factorization fiber.",
+    "domains": "Parameters, factorization multiplicities, represented elements, distances and chain thresholds are natural numbers. The original atom tuple uses Fin (k+1), and all chain vertices belong to the same represented fiber.",
+    "nonvacuity": "The admissible tuple (3,2,1,2) gives atoms (3,7,8). At 16 the two factorizations are (3,1,0) and (0,0,2). Their distance is four, and the entire fiber connects first at four, the required value.",
+    "preparer": "site-publication-d1adc7047947d9ba51b4f0602aeac0cf360df051",
+    "reviewer": "site-review-NQKNfA-ftbFClh9j9Wd96tqEGxmWM6Mcb1AHrgWvkLs",
+    "source_sha256": "b5206620f18809dd09c7667fa9d7b5cd94cc9cb1a61d19fc75fa6f051e2cb7fa",
+    "target_digest": "855f452250e27c9773c7c4e8cd8e84a6a79fd213af82b6ce1c7165895c370d9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ashwin Narayan"
+    ],
+    "locator": "§18, Conjecture 18.2, printed and PDF p. 22. The parameter domain and factorization coordinates are in §3, pp. 2–3. See also §17, pp. 21–22, for the use of the elementwise catenary degree.",
+    "path": "README.md",
+    "prior_credit": "Ashwin Narayan posed Conjecture 18.2. Narayan’s Corollary 7.4 cites Omidali’s formula for the monoid-wide catenary degree. TrureTuring’s pinned NarayanCatenarySpectrumMembership.result proves the claimed elementwise degree by constructing a represented element and determining its least chain threshold.",
+    "revision": "d1adc7047947d9ba51b4f0602aeac0cf360df051",
+    "sha256": "b5206620f18809dd09c7667fa9d7b5cd94cc9cb1a61d19fc75fa6f051e2cb7fa"
+  },
+  "source_digest": "b5206620f18809dd09c7667fa9d7b5cd94cc9cb1a61d19fc75fa6f051e2cb7fa",
+  "sources": {
+    "README.md": {
+      "sha256": "b5206620f18809dd09c7667fa9d7b5cd94cc9cb1a61d19fc75fa6f051e2cb7fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The atom tuple indexed from zero to k. -/\ndef NarayanCatenary.generators (a h d k : ℕ) (i : Fin (k + 1)) : ℕ :=\n  if i = 0 then a else a * h + i.val * d\n\n/-- All atom factorizations of n in the given coordinates. -/\ndef NarayanCatenary.Z {p : ℕ} (g : Fin p → ℕ) (n : ℕ) : Set (Fin p → ℕ) :=\n  {z | ∑ i, z i * g i = n}\n\n/-- The larger length after removing the common part of two factorizations. -/\ndef NarayanCatenary.distance {p : ℕ} (z w : Fin p → ℕ) : ℕ :=\n  max (∑ i, (z i - min (z i) (w i))) (∑ i, (w i - min (z i) (w i)))\n\n/-- A finite chain of steps of distance at most B within the fiber at n. -/\ndef NarayanCatenary.Chain {p : ℕ} (g : Fin p → ℕ) (n B : ℕ)\n    (z w : NarayanCatenary.Z g n) : Prop :=\n  Relation.ReflTransGen\n    (fun u v : NarayanCatenary.Z g n => NarayanCatenary.distance u.val v.val ≤ B) z w\n\n/-- The elementwise catenary degrees of all represented n. -/\ndef NarayanCatenary.catenarySpectrum {p : ℕ} (g : Fin p → ℕ) : Set ℕ :=\n  {N | ∃ n : ℕ, (NarayanCatenary.Z g n).Nonempty ∧\n    IsLeast {B | ∀ z w : NarayanCatenary.Z g n, NarayanCatenary.Chain g n B z w} N}\n\n/-- The ceiling term in Conjecture 18.2. -/\ndef NarayanCatenary.ceilParameter (a k : ℕ) : ℕ :=\n  (a - k) ⌈/⌉ (k - 1)\n\n/-- Narayan's Conjecture 18.2, arXiv:2610.02495v1, p. 22. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a h d k : ℕ, 0 < d → a.Coprime d → 1 < k → k < a → 1 < h →\n    NarayanCatenary.ceilParameter a k + h + d ∈\n      NarayanCatenary.catenarySpectrum (NarayanCatenary.generators a h d k)\n",
+    "state": "preparing",
+    "target_digest": "855f452250e27c9773c7c4e8cd8e84a6a79fd213af82b6ce1c7165895c370d9f"
+  },
+  "target_id": "proposition"
+}
